@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a3b"><link rel="manifest" href="/manifest.json">
+<title>YUSUF JURI — Assistant juridique</title>
+<style>
+:root{--navy:#071a3b;--navy2:#102b57;--gold:#d9ad4b;--cream:#f6f3ec;--ink:#17233a;--muted:#69758a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;padding:18px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 4px 18px #071a3b33}
+header img{width:62px;height:62px;border-radius:14px;object-fit:cover;border:1px solid var(--gold)}
+header h1{font-family:Georgia,serif;margin:0;font-size:25px;letter-spacing:.5px}header p{margin:3px 0 0;color:#e6d4a4;font-size:12px}
+main{max-width:1050px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns:270px 1fr;gap:16px}
+aside,.panel{background:white;border:1px solid #e7e2d7;border-radius:18px;box-shadow:0 8px 28px #152b4b0c}
+aside{padding:17px;height:max-content}aside h2{font-size:14px;margin:0 0 12px;color:var(--navy)}
+.quick{display:block;width:100%;text-align:left;background:#f7f5ef;border:1px solid #ebe5d8;padding:11px 12px;border-radius:11px;margin:8px 0;color:var(--ink);cursor:pointer}
+.quick:hover{border-color:var(--gold);background:#fffaf0}.small{font-size:12px;color:var(--muted);line-height:1.5}
+.panel{min-height:660px;display:flex;flex-direction:column;overflow:hidden}
+.notice{padding:12px 16px;background:#fff8e8;border-bottom:1px solid #f0e4c6;color:#684f18;font-size:12px;line-height:1.45}
+#messages{padding:18px;flex:1;overflow:auto;max-height:540px}
+.msg{max-width:88%;padding:13px 15px;border-radius:15px;margin:10px 0;white-space:pre-wrap;line-height:1.55}
+.bot{background:#f1f4f8;border:1px solid #e4e9f0}.user{background:var(--navy2);color:white;margin-left:auto}
+form{border-top:1px solid #eceff3;padding:14px;display:flex;gap:9px}
+textarea{resize:vertical;min-height:48px;max-height:150px;flex:1;border:1px solid #d9dfE8;border-radius:12px;padding:12px;font:inherit}
+button.send{background:var(--navy);color:white;border:0;border-radius:12px;padding:0 18px;font-weight:700;cursor:pointer}button:disabled{opacity:.5}
+footer{padding:0 16px 15px;color:var(--muted);font-size:11px}
+.links a{color:#234b83}.status{font-size:12px;color:var(--muted);padding:0 16px 8px}
+@media(max-width:760px){main{grid-template-columns:1fr;margin:12px auto}aside{order:2}.panel{min-height:65vh}#messages{max-height:none}header h1{font-size:21px}}
+</style></head>
+<body>
+<header><img src="/static/logo.png" alt="Logo Yusuf Juri"><div><h1>YUSUF JURI</h1><p>ASSISTANT JURIDIQUE INTELLIGENT · CAMEROUN & OHADA</p></div></header>
+<main>
+<aside>
+<h2>Que souhaitez-vous faire ?</h2>
+<button class="quick" data-prompt="Explique-moi les principales étapes d'une procédure civile au Cameroun, en distinguant les règles certaines des points à vérifier.">⚖️ Comprendre une procédure</button>
+<button class="quick" data-prompt="Aide-moi à rédiger un contrat adapté au droit camerounais. Pose-moi les questions indispensables avant de rédiger.">📝 Rédiger un contrat</button>
+<button class="quick" data-prompt="Aide-moi à préparer une mise en demeure. Demande-moi les faits et les informations nécessaires.">📨 Préparer une mise en demeure</button>
+<button class="quick" data-prompt="Explique-moi comment vérifier si une question relève du droit OHADA et quels textes officiels consulter.">📚 Droit OHADA</button>
+<button class="quick" data-prompt="Aide-moi à analyser un problème de droit du travail au Cameroun. Commence par me poser les questions utiles.">👔 Droit du travail</button>
+<button class="quick" data-prompt="Fais une checklist des pièces et démarches à préparer pour mon dossier juridique. Demande-moi le type de dossier.">📂 Préparer un dossier</button>
+<hr style="border:0;border-top:1px solid #eee;margin:16px 0">
+<h2>Sources utiles</h2>
+<div class="small links">
+<p><a href="https://www.ohada.org/" target="_blank" rel="noopener">OHADA — site officiel</a></p>
+<p><a href="https://www.minjustice.gov.cm/" target="_blank" rel="noopener">Ministère de la Justice du Cameroun</a></p>
+<p><a href="https://www.prc.cm/" target="_blank" rel="noopener">Présidence de la République</a></p>
+</div>
+<p class="small">Ces liens sont des points de départ. Vérifiez toujours la version en vigueur des textes et leur applicabilité.</p>
+</aside>
+<section class="panel">
+<div class="notice"><b>Information importante :</b> YUSUF JURI est un outil d'information et d'aide à la rédaction, pas un avocat. Il peut se tromper. Pour une échéance, un procès, une arrestation, une urgence ou une décision importante, consultez un avocat ou un professionnel habilité au Cameroun.</div>
+<div id="messages" aria-live="polite"><div class="msg bot">Bonjour ! Je suis YUSUF JURI, votre assistant juridique spécialisé dans le droit camerounais et le droit OHADA.\n\nDécrivez votre situation. Je peux vous aider à comprendre les règles applicables, préparer des documents et identifier les points à vérifier. Évitez de partager des données personnelles sensibles.</div></div>
+<div class="status" id="status">Connexion au serveur local…</div>
+<form id="chat"><textarea id="question" placeholder="Écrivez votre question juridique…" required></textarea><button class="send" id="send">Envoyer</button></form>
+<footer>Confidentialité : les messages sont transmis au serveur configuré pour générer les réponses. Ne saisissez pas de secrets, mots de passe ou données sensibles inutiles.</footer>
+</section></main>
+<script>
+const box=document.getElementById('messages'), input=document.getElementById('question'), send=document.getElementById('send'), statusEl=document.getElementById('status');
+let history=[];
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight;}
+async function submit(q){q=(q||input.value).trim();if(!q)return;add(q,'user');history.push({role:'user',content:q});input.value='';send.disabled=true;statusEl.textContent='YUSUF JURI prépare une réponse…';
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});const data=await r.json();if(!r.ok)throw new Error(data.error||'Erreur serveur');const answer=data.answer||'Aucune réponse reçue.';add(answer,'bot');history.push({role:'assistant',content:answer});statusEl.textContent='Assistant connecté';}
+catch(e){add('Impossible de contacter l’assistant : '+e.message+'\nVérifiez que le serveur est lancé et que la clé API est configurée.','bot');statusEl.textContent='Connexion indisponible';}
+finally{send.disabled=false;input.focus();}}
+document.getElementById('chat').addEventListener('submit',e=>{e.preventDefault();submit();});
+document.querySelectorAll('.quick').forEach(b=>b.addEventListener('click',()=>submit(b.dataset.prompt)));
+fetch('/api/health').then(r=>r.json()).then(d=>statusEl.textContent=d.configured?'Assistant IA prêt':'Serveur prêt — clé API à configurer').catch(()=>statusEl.textContent='Serveur non détecté');
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+</script></body></html>
