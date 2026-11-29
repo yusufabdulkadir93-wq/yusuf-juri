@@ -1,0 +1,44 @@
+# YUSUF JURI — Assistant juridique Cameroun & OHADA
+
+## Ce que contient cette version
+- Interface web responsive en français, adaptée au téléphone et à l'ordinateur.
+- Assistant conversationnel relié à l'API OpenAI via un serveur Python.
+- Prompts de départ pour contrats, procédures, mises en demeure, droit du travail et OHADA.
+- Clé API conservée côté serveur (ne la mettez jamais dans le navigateur).
+- Logo et manifeste installable comme application web progressive (PWA).
+
+## Prérequis
+- Python 3.10 ou plus récent.
+- Une clé API OpenAI avec facturation/accès API activé. L'abonnement ChatGPT ne fournit pas automatiquement une clé API.
+
+## Lancement sous Windows
+1. Décompressez le ZIP.
+2. Ouvrez le dossier `YUSUF_JURI`.
+3. Double-cliquez sur `demarrer_windows.bat`.
+4. Dans la fenêtre qui s'ouvre, entrez votre clé API quand le script le demande. Elle est définie uniquement pour cette session.
+5. Ouvrez http://127.0.0.1:8000 dans votre navigateur.
+
+## Lancement sous macOS / Linux
+Dans le terminal, depuis ce dossier:
+```bash
+export OPENAI_API_KEY="votre_cle_api"
+python3 server.py
+```
+Puis ouvrez http://127.0.0.1:8000.
+
+Vous pouvez changer le modèle avec `OPENAI_MODEL` si votre compte API utilise un autre modèle autorisé.
+
+## Installation sur téléphone
+Pour une installation PWA complète, l'application doit être servie via HTTPS depuis un hébergement sécurisé. Ouvrez alors son URL dans Safari/Chrome et utilisez « Ajouter à l'écran d'accueil ». Le serveur local sur ordinateur n'est pas automatiquement accessible depuis le téléphone.
+
+## Sécurité et limites
+- Ne partagez pas de clé API. Ne l'inscrivez jamais dans `index.html`.
+- Cette version ne stocke pas l'historique sur un serveur; l'historique reste dans la mémoire de la page et disparaît au rechargement.
+- Les messages envoyés à l'IA sont transmis à l'API configurée. Évitez les noms complets, numéros d'identité, coordonnées bancaires et autres données confidentielles.
+- YUSUF JURI est un assistant d'information et de rédaction, pas un avocat. Les réponses peuvent être inexactes ou incomplètes et doivent être vérifiées.
+- Les liens vers les sites officiels sont des points de départ, pas une base juridique exhaustive. Avant toute décision, vérifiez les textes applicables, leur version en vigueur et les délais auprès d'un professionnel.
+
+## Sources institutionnelles à consulter
+- OHADA: https://www.ohada.org/
+- Ministère de la Justice du Cameroun: https://www.minjustice.gov.cm/
+- Présidence de la République du Cameroun: https://www.prc.cm/
